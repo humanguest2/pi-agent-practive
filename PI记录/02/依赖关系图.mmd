@@ -1,0 +1,50 @@
+flowchart TD
+  subgraph L0["层级 0"]
+    direction LR
+    telemetry["telemetry<br/>遥测契约"]
+    schema["schema<br/>JSON Schema 校验"]
+    tui["tui<br/>终端 UI 库"]
+    codemode["codemode<br/>JS 沙箱执行"]
+    mcp["mcp<br/>MCP 客户端"]
+  end
+  subgraph L1["层级 1"]
+    direction LR
+    chord["chord<br/>对象运行时"]
+    ai["ai<br/>LLM 统一层"]
+  end
+  subgraph L2["层级 2"]
+    direction LR
+    durable["durable<br/>持久化运行时"]
+    agent["agent<br/>Agent 循环"]
+  end
+  subgraph L3["层级 3"]
+    direction LR
+    env["env<br/>远程执行环境"]
+    coding_agent["coding-agent<br/>CLI 产品"]
+  end
+  subgraph L4["层级 4"]
+    direction LR
+    evals["evals<br/>评测（私有）"]
+  end
+  chord --> telemetry
+  chord --> schema
+  ai --> schema
+  ai --> telemetry
+  durable --> chord
+  durable --> ai
+  durable --> codemode
+  durable --> schema
+  durable --> telemetry
+  env --> chord
+  env --> durable
+  agent --> ai
+  agent --> schema
+  coding_agent --> agent
+  coding_agent --> ai
+  coding_agent --> tui
+  coding_agent --> codemode
+  coding_agent --> mcp
+  evals -.-> ai
+  evals -.-> coding_agent
+  classDef priv stroke-dasharray: 5 5,fill:#f8fafc,stroke:#94a3b8
+  class evals priv
